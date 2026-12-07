@@ -45,7 +45,7 @@ function Hero() {
         <div className="s-hero-texto">
           <span className="s-estado" data-reveal="">Concepción, Chile · presencial o remoto</span>
           <div className="hero-quien" data-reveal="" style={{ "--delay": "80ms" } as CSSProperties}>
-            <Avatar iniciales="LV" tamano={84} saludo="Hola" />
+            <Avatar src={`${import.meta.env.BASE_URL}foto.jpg`} alt="Lucas Vergara" tamano={84} saludo="Hola" />
             <h1 className="s-display s-nombre"><span>Lucas </span><span>Vergara</span></h1>
           </div>
           <Palabras
