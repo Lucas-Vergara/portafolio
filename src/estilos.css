@@ -1,0 +1,101 @@
+/* Lo propio del portafolio, sobre la línea sitio (paleta grafito) y la línea 3d. */
+
+.marca-punto { width: 12px; height: 12px; border-radius: 50%; background: var(--s-acento); box-shadow: 4px 4px 0 var(--s-destello); }
+.boton-chico { height: 40px; padding: 0 16px; font-size: 14px; }
+
+/* Hero: texto y nube de partículas lado a lado; abajo, las cifras. */
+.hero-dueto { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.hero-quien { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); flex-wrap: wrap; }
+.hero .s-nombre { font-size: clamp(48px, 7.4vw, 112px); }
+.hero-escena { background: transparent; border: 0; min-height: 0; max-height: 560px; }
+.cifras {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-gap);
+  margin: clamp(40px, 6vw, 72px) 0 0; padding-top: 24px; border-top: 1px solid var(--s-linea);
+}
+.cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+.cifras dd { margin: 0; font-family: var(--s-display); font-weight: 600; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cifras dt { font-size: 14px; color: var(--s-tinta-2); text-wrap: balance; }
+
+@media (max-width: 860px) {
+  .hero-dueto { grid-template-columns: minmax(0, 1fr); }
+  .hero-escena { max-height: 240px; order: -1; margin: -24px auto -16px; width: min(100%, 240px); }
+  .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+}
+
+/* Herramientas: grilla de dos columnas con la captura arriba. */
+.herramientas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) var(--s-gap); }
+.herramienta { display: grid; gap: 22px; align-content: start; }
+.herramienta-texto { display: grid; gap: 12px; justify-items: start; }
+.herramienta-texto .s-texto { max-width: 52ch; }
+@media (max-width: 760px) { .herramientas { grid-template-columns: minmax(0, 1fr); } }
+
+/* Tecnologías: título a un lado y chips al otro. */
+.stack { padding-block: clamp(48px, 7vw, 96px); }
+.stack-fila { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: var(--s-gap); align-items: end; }
+.stack-chips { gap: 8px; }
+.stack-chips .s-chip { font-size: 15px; padding: 8px 14px; }
+@media (max-width: 900px) { .stack-fila { grid-template-columns: minmax(0, 1fr); } }
+
+/* Contacto en modo noche. */
+.contacto { padding-inline: var(--s-pad-x); }
+.contacto-titulo { font-size: clamp(48px, 9vw, 140px); line-height: 0.95; letter-spacing: -0.04em; }
+.contacto .s-boton { overflow-wrap: anywhere; }
+.s-pie { overflow: hidden; }
+
+/* Maquetas de los paneles privados (línea panel en miniatura, con datos inventados). */
+.mq {
+  position: relative; height: 100%; display: grid; grid-template-rows: auto 1fr;
+  background: #f4f5f4; color: #1d2320; font: 12px/1.4 "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.mq-barra { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #e3e6e4; white-space: nowrap; overflow: hidden; }
+.mq-barra b { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 13px; }
+.mq-logo { width: 18px; height: 18px; border-radius: 5px; }
+.mq-verde { background: #1f8a4c; }
+.mq-petroleo { background: #16775c; }
+.mq-pestanas { display: inline-flex; gap: 4px; }
+.mq-pestanas span { padding: 3px 10px; border-radius: 999px; color: #5b635f; }
+.mq-pestanas .activa { background: #e9f3ed; color: #155d34; font-weight: 600; }
+.mq-tenue { color: #6b736f; }
+.mq-barra > .mq-tenue { margin-left: auto; }
+.mq-cuerpo { display: grid; gap: 10px; padding: 14px 16px; align-content: start; overflow: hidden; }
+.mq-indicadores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mq-indicadores.mq-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mq-indicadores > div, .mq-tarjeta { background: #fff; border: 1px solid #e3e6e4; border-radius: 10px; padding: 10px 12px; }
+.mq-indicadores > div { display: grid; gap: 2px; }
+.mq-indicadores span { color: #5b635f; }
+.mq-indicadores b { font-size: clamp(16px, 2vw, 24px); font-weight: 650; letter-spacing: -0.02em; }
+.mq-indicadores small { font-size: 0.55em; color: #6b736f; font-weight: 500; }
+.mq-indicadores em { font-style: normal; color: #4d5551; font-size: 11px; }
+.mq-indicadores .mq-baja { color: #155d34; }
+.mq-linea { display: block; width: 100%; height: clamp(56px, 9vw, 96px); margin-top: 6px; }
+.mq-linea-trazo { fill: none; stroke: #1f8a4c; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mq-linea-area { fill: #1f8a4c; opacity: 0.08; }
+.mq-filas { display: grid; gap: 6px; }
+.mq-filas > div { display: grid; grid-template-columns: 96px 1fr 24px; gap: 10px; align-items: center; color: #4d5551; }
+.mq-filas b { text-align: right; }
+.mq-pista { height: 6px; border-radius: 999px; background: #eef0ef; overflow: hidden; }
+.mq-pista i { display: block; height: 100%; border-radius: inherit; background: #1f8a4c; }
+.mq-barras { display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; height: clamp(70px, 11vw, 118px); margin-top: 8px; }
+.mq-barras > div { display: grid; justify-items: center; gap: 4px; flex: 1; }
+.mq-barras small { color: #6b736f; font-size: 10px; }
+.mq-apilada { display: flex; flex-direction: column; width: min(36px, 70%); max-height: clamp(52px, 9vw, 96px); border-radius: 4px; overflow: hidden; }
+.mq-apilada i { display: block; }
+.mq-ca { background: #b98a52; }
+.mq-pa { background: #5b84b1; }
+.mq-pl { background: #4f9a6b; }
+.mq-leyenda { display: flex; gap: 14px; margin-top: 8px; color: #5b635f; font-size: 11px; }
+.mq-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mq-leyenda i { width: 8px; height: 8px; border-radius: 2px; }
+.mq-sello {
+  position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(29, 35, 32, 0.78); color: #fff; font-size: 11px; font-weight: 500;
+}
+@media (max-width: 520px) {
+  .mq-pestanas { display: none; }
+  .mq-indicadores.mq-tres > div:last-child { display: none; }
+  .mq-indicadores.mq-tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Cabecera: el nombre en una línea; bajo 900 px el botón sobra (el hero ya lo tiene). */
+.s-marca { white-space: nowrap; }
+@media (max-width: 900px) { .s-cabecera-acciones { display: none; } }
